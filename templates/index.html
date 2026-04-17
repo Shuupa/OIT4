@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-text">
+        {% if hero_product %}
+            <h1>{{ hero_product.name }}</h1>
+            <p>{{ hero_product.description|truncatewords:15 }}</p>
+            <button class="hero-btn" onclick="addToCart({{ hero_product.id }})">
+                Заказать за {{ hero_product.price }} ₽
+            </button>
+        {% else %}
+            <h1>Вкусная еда<br>с доставкой</h1>
+            <p>Лучшие бургеры, закуски и напитки</p>
+            <button class="hero-btn">Смотреть меню</button>
+        {% endif %}
+    </div>
+    <div class="hero-img">
+        {% if hero_product %}{{ hero_product.image_emoji }}{% else %}🍔{% endif %}
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Категории</h2>
+        <a href="{% url 'all_products' %}" class="section-link">Все →</a>
+    </div>
+    <div class="categories">
+        {% for category in categories %}
+            <a href="{% url 'products_by_category' category.slug %}" class="category">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Популярное сегодня</h2>
+        <a href="{% url 'all_products' %}" class="section-link">Все {{ all_products.count }} позиций →</a>
+    </div>
+    <div class="products-grid">
+        {% for product in popular_products %}
+            <div class="product-card">
+                <div class="product-img">{{ product.image_emoji }}</div>
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-desc">{{ product.description|truncatewords:8 }}</div>
+                <div class="product-bottom">
+                    <span class="product-price">{{ product.price }} ₽</span>
+                    <button class="add-to-cart" onclick="addToCart({{ product.id }})">+</button>
+                </div>
+            </div>
+        {% empty %}
+            <p>Товары временно отсутствуют</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="cart-bar">
+    <div class="cart-info">
+        <span>В корзине:</span>
+        <strong id="cart-total-price">{{ cart_total_price|floatformat:0 }} ₽</strong>
+        <span id="cart-items-count">{{ cart_total_items }} позиции</span>
+    </div>
+    <a href="{% url 'checkout' %}" class="checkout-btn">Оформить заказ</a>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('{% url "add_to_cart" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({ product_id: productId, quantity: 1 })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('cart-total-price').innerText = Math.round(data.total_price) + ' ₽';
+            document.getElementById('cart-items-count').innerText = data.total_items + ' позиций';
+            document.getElementById('cart-header-items').innerText = data.total_items;
+            document.getElementById('cart-header-total').innerText = Math.round(data.total_price) + ' ₽';
+            showNotification(data.message);
+        }
+    });
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.innerText = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+}
+</script>
+{% endblock %}

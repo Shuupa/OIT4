@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Все товары</h2>
+    </div>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-img">{{ product.image_emoji }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-desc">{{ product.description|truncatewords:8 }}</div>
+            <div class="product-bottom">
+                <span class="product-price">{{ product.price }} ₽</span>
+                <button class="add-to-cart" onclick="addToCart({{ product.id }})">+</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('{% url "add_to_cart" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({ product_id: productId, quantity: 1 })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+</script>
+{% endblock %}

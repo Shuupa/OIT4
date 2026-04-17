@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Оформление заказа</h2>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div>
+            <h3>Ваш заказ:</h3>
+            {% for item in cart_items %}
+            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0e4d8;">
+                <span>{{ item.product.name }} x {{ item.quantity }}</span>
+                <span>{{ item.get_total_price }} ₽</span>
+            </div>
+            {% endfor %}
+            <div style="margin-top: 20px; font-size: 24px; font-weight: 700; color: #e56b3a;">
+                Итого: {{ cart_total_price|floatformat:0 }} ₽
+            </div>
+        </div>
+        
+        <div>
+            <h3>Данные для доставки:</h3>
+            <form method="post" style="display: flex; flex-direction: column; gap: 15px;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="hero-btn" style="width: 100%;">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #f0e4d8;
+        border-radius: 16px;
+        font-size: 16px;
+        margin-top: 5px;
+    }
+    .payment-radio {
+        margin-right: 10px;
+    }
+    label {
+        font-weight: 600;
+        color: #2d1f1a;
+        display: block;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}

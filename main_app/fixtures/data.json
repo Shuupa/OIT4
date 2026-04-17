@@ -1,0 +1,13 @@
+[
+  {"model": "main_app.category", "pk": 1, "fields": {"name": "Бургеры", "slug": "burgers", "order": 1, "is_active": true}},
+  {"model": "main_app.category", "pk": 2, "fields": {"name": "Закуски", "slug": "snacks", "order": 2, "is_active": true}},
+  {"model": "main_app.category", "pk": 3, "fields": {"name": "Напитки", "slug": "drinks", "order": 3, "is_active": true}},
+  {"model": "main_app.category", "pk": 4, "fields": {"name": "Десерты", "slug": "desserts", "order": 4, "is_active": true}},
+  
+  {"model": "main_app.product", "pk": 1, "fields": {"name": "Говяжий бургер", "slug": "beef-burger", "category": 1, "description": "Мраморная говядина, сыр чеддер, салат, томат, соус", "price": "390.00", "image_emoji": "🍔", "is_popular": true, "is_active": true}},
+  {"model": "main_app.product", "pk": 2, "fields": {"name": "Острые крылья", "slug": "spicy-wings", "category": 2, "description": "6 шт, соус ранч, сельдерей", "price": "320.00", "image_emoji": "🍗", "is_popular": true, "is_active": true}},
+  {"model": "main_app.product", "pk": 3, "fields": {"name": "Милкшейк клубничный", "slug": "milkshake", "category": 3, "description": "Мороженое, свежая клубника", "price": "250.00", "image_emoji": "🥤", "is_popular": true, "is_active": true}},
+  {"model": "main_app.product", "pk": 4, "fields": {"name": "Картошка фри", "slug": "fries", "category": 2, "description": "Хрустящая, с солью", "price": "180.00", "image_emoji": "🍟", "is_popular": true, "is_active": true}},
+  {"model": "main_app.product", "pk": 5, "fields": {"name": "Хот-дог", "slug": "hot-dog", "category": 1, "description": "Сосиска, горчица, кетчуп", "price": "280.00", "image_emoji": "🌭", "is_popular": false, "is_active": true}},
+  {"model": "main_app.product", "pk": 6, "fields": {"name": "Сырные палочки", "slug": "cheese-sticks", "category": 2, "description": "Моцарелла, соус маринара", "price": "240.00", "image_emoji": "🧀", "is_popular": false, "is_active": true}}
+]
